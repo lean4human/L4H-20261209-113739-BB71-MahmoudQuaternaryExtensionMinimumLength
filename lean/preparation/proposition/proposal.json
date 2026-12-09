@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A=\\mathbb F_4^2$ be the one-coordinate alphabet. A length-$n$ code is an $\\mathbb F_2$-linear subspace of $A^n$.",
+      "id": "code-domain",
+      "lean_fragment": "abbrev MahmoudQuaternary.F4 := GaloisField 2 2\nabbrev MahmoudQuaternary.Label := MahmoudQuaternary.F4 × MahmoudQuaternary.F4\nabbrev MahmoudQuaternary.Word (n : ℕ) := Fin n → MahmoudQuaternary.Label",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For labels $u_i=(a_i,b_i)$ and $v_i=(a'_i,b'_i)$, use the form\n$$\n\\langle u,v\\rangle=\\operatorname{Tr}_{\\mathbb F_4/\\mathbb F_2}\\!\\left(\\sum_{i=1}^{n}(a_i b'_i-a'_i b_i)\\right).\n$$\nA code is self-orthogonal when the form vanishes on every pair of its words.",
+      "id": "trace-self-orthogonality",
+      "lean_fragment": "noncomputable def MahmoudQuaternary.traceSymplectic {n : ℕ} (u v : Word n) : F4 :=\n  let s := ∑ i : Fin n, ((u i).1 * (v i).2 - (v i).1 * (u i).2)\n  s + s ^ 2\n\ndef MahmoudQuaternary.selfOrthogonal {n : ℕ} (C : AddSubgroup (Word n)) : Prop :=\n  ∀ u ∈ C, ∀ v ∈ C, traceSymplectic u v = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Hamming weight $\\operatorname{wt}(u)$ counts coordinates with $u_i\\ne 0$. Idle coordinates are allowed.",
+      "id": "hamming-weight",
+      "lean_fragment": "noncomputable def MahmoudQuaternary.weight {n : ℕ} (u : Word n) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun i : Fin n => u i ≠ 0).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a fixed group $G$, $\\mathrm{QEP}_G(4,n)$ means that for every pair $C,D$ of self-orthogonal additive codes and every additive bijection $f:C\\to D$ with $\\operatorname{wt}(f(u))=\\operatorname{wt}(u)$ for all $u\\in C$, there are a permutation $\\pi$ of the coordinates and maps $\\tau_i\\in G$ such that $f(u)_i=\\tau_i(u_{\\pi^{-1}(i)})$ for all $u\\in C$ and all $i$.",
+      "id": "extension-quantifiers",
+      "lean_fragment": "def MahmoudQuaternary.QEP (n : ℕ) : Prop :=\n  ∀ C D : AddSubgroup (Word n), selfOrthogonal C → selfOrthogonal D →\n    ∀ f : C ≃+ D, (∀ u : C, weight (f u : Word n) = weight (u : Word n)) →\n      ∃ π : Equiv.Perm (Fin n), ∃ τ : Fin n → Matrix (Fin 2) (Fin 2) F4,\n        (∀ i, (τ i).det = 1) ∧\n          ∀ (u : C) (i : Fin n), (f u : Word n) i = matrixAct (τ i) (u.val (π.symm i))\n\n/-- The version allowing all additive automorphisms of the label alphabet at each coordinate. -/\ndef MahmoudQuaternary.QEPAdd (n : ℕ) : Prop :=\n  ∀ C D : AddSubgroup (Word n), selfOrthogonal C → selfOrthogonal D →\n    ∀ f : C ≃+ D, (∀ u : C, weight (f u : Word n) = weight (u : Word n)) →\n      ∃ π : Equiv.Perm (Fin n), ∃ τ : Fin n → (Label ≃+ Label),\n        ∀ (u : C) (i : Fin n), (f u : Word n) i = τ i (u.val (π.symm i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The subscript $\\mathrm{Sp}$ uses $G=\\operatorname{Sp}(2,4)=\\operatorname{SL}(2,4)$ as in Definition 2.1.",
+      "id": "symplectic-group",
+      "lean_fragment": "noncomputable def MahmoudQuaternary.matrixAct (M : Matrix (Fin 2) (Fin 2) F4) (v : Label) : Label :=\n  (M 0 0 * v.1 + M 0 1 * v.2, M 1 0 * v.1 + M 1 1 * v.2)\n\n/-- Definition 2.3 with the symplectic coordinate maps of Definition 2.1. -/\ndef MahmoudQuaternary.QEP (n : ℕ) : Prop :=\n  ∀ C D : AddSubgroup (Word n), selfOrthogonal C → selfOrthogonal D →\n    ∀ f : C ≃+ D, (∀ u : C, weight (f u : Word n) = weight (u : Word n)) →\n      ∃ π : Equiv.Perm (Fin n), ∃ τ : Fin n → Matrix (Fin 2) (Fin 2) F4,\n        (∀ i, (τ i).det = 1) ∧\n          ∀ (u : C) (i : Fin n), (f u : Word n) i = matrixAct (τ i) (u.val (π.symm i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The subscript $\\mathrm{add}$ uses the larger group of all $\\mathbb F_2$-linear automorphisms of $A$ mentioned there.",
+      "id": "additive-group",
+      "lean_fragment": "def MahmoudQuaternary.QEPAdd (n : ℕ) : Prop :=\n  ∀ C D : AddSubgroup (Word n), selfOrthogonal C → selfOrthogonal D →\n    ∀ f : C ≃+ D, (∀ u : C, weight (f u : Word n) = weight (u : Word n)) →\n      ∃ π : Equiv.Perm (Fin n), ∃ τ : Fin n → (Label ≃+ Label),\n        ∀ (u : C) (i : Fin n), (f u : Word n) i = τ i (u.val (π.symm i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{IsLeast}(S_{\\mathrm{Sp}},5)\\ \\lor\\ \\operatorname{IsLeast}(S_{\\mathrm{add}},5),\n\\qquad\nS_G=\\{n\\in\\mathbb N: 1\\le n \\text{ and }\\neg\\mathrm{QEP}_G(4,n)\\}.\n$$\nHere $\\operatorname{IsLeast}(S,5)$ means that $5$ belongs to $S$ and is at most every element of $S$.",
+      "id": "minimum-length-at-four",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  IsLeast {n : ℕ | 1 ≤ n ∧ ¬ MahmoudQuaternary.QEP n} 5 ∨\n    IsLeast {n : ℕ | 1 ≤ n ∧ ¬ MahmoudQuaternary.QEPAdd n} 5",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-11a97773ee6acd150b097a7b7d98b243277516dc",
+  "reading": {
+    "en": {
+      "contribution": "The Lean4Human target expresses the quaternary case with explicit Mathlib definitions and takes the disjunction of the two group-specific leastness assertions. The proposed solution links the frozen proposition to TrureTuring's refutation.",
+      "credit": "Ali Assem Mahmoud posed the general minimum-length question and the q + 1 expectation in §6.2. He proves existence of counterexamples at q + 1 in Theorem 3.3 and the binary minimum in Theorem 4.1, and credits Dyshko's related constructions in §1.4. TrureTuring gives the two-group quaternary refutation.",
+      "motivation": "The first failure length measures the scale of nonextension for a Hamming isometry of trace-symplectically self-orthogonal codes. Dimension four separates the prime field of additivity from the field used by the specified symplectic coordinate group.",
+      "statement": "Mahmoud expects the least counterexample length for the quantum extension property at qudit dimension $q$ to be $q+1$. At $q=4$, is $5$ the least positive length where extension fails for at least one of the two choices of coordinate group below? Prove or disprove the following proposition.\n\n$$\n\\operatorname{IsLeast}(S_{\\mathrm{Sp}},5)\\ \\lor\\ \\operatorname{IsLeast}(S_{\\mathrm{add}},5),\n\\qquad\nS_G=\\{n\\in\\mathbb N: 1\\le n \\text{ and }\\neg\\mathrm{QEP}_G(4,n)\\}.\n$$\nHere $\\operatorname{IsLeast}(S,5)$ means that $5$ belongs to $S$ and is at most every element of $S$.",
+      "title": "Mahmoud’s minimum-length expectation for the MacWilliams extension theorem at qudit dimension four"
+    },
+    "zh": {
+      "contribution": "Lean4Human 冻结目标以 Mathlib 定义四元情形，将两个坐标群各自的最小性断言写成析取。解答候选把冻结命题接到 TrureTuring 的否证。",
+      "credit": "Ali Assem Mahmoud 在第 6.2 节提出一般最小长度问题及 q + 1 预期，在定理 3.3 给出长度 q + 1 的反例，并在定理 4.1 确定二元情形的最小长度。第 1.4 节归功于 Dyshko 的相关构造。TrureTuring 给出四元情形下两支断言的否证。",
+      "motivation": "最小失效长度衡量迹辛自正交码的汉明等距映射发生不可延拓的最小规模。量子元维数为四时，加性使用的素域严格小于辛坐标群使用的有限域。",
+      "statement": "Mahmoud 预期，量子元维数为 $q$ 时，量子扩张性质反例的最小长度为 $q+1$。当 $q=4$ 时，在下述两种坐标群中，是否至少有一种使 $5$ 成为扩张性质失效的最小正长度？请证明或否证下列命题。\n\n$$\n\\operatorname{IsLeast}(S_{\\mathrm{Sp}},5)\\ \\lor\\ \\operatorname{IsLeast}(S_{\\mathrm{add}},5),\n\\qquad\nS_G=\\{n\\in\\mathbb N: 1\\le n \\text{ 且 }\\neg\\mathrm{QEP}_G(4,n)\\}.\n$$\n其中 $\\operatorname{IsLeast}(S,5)$ 表示 $5$ 属于 $S$ 且不大于 $S$ 中每个元素。",
+      "title": "Mahmoud 关于量子元维数为 4 时 MacWilliams 扩张定理反例最小长度的预期"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-113739-BB71-MahmoudQuaternaryExtensionMinimumLength",
+  "review_scope": {
+    "boundary_cases": "Zero is outside the leastness search. Trivial codes and idle coordinates remain eligible. At length one the only coordinate permutation is the identity.",
+    "correspondence": {
+      "conclusion": "The proposition is the disjunction of the two leastness assertions, each including failure at five and a lower bound of five among the positive failure lengths for that group.",
+      "correspondence": "The algebraic definitions agree under specialization to characteristic two and degree two. The two branches test group-specific minima as displayed in the frozen manuscript.",
+      "definitions": "Section 2.1 supplies the alphabet, trace-symplectic self-orthogonality and Hamming weight. Definitions 2.1 and 2.3 supply the coordinate action and the extension property.",
+      "hypotheses": "Each extension predicate takes any two trace-symplectically self-orthogonal additive codes at the same length and any pointwise weight-preserving additive bijection between them.",
+      "reviewer": "site-review-CJlpc02cZgftXhB_BEmkdZNjsYiaU1Tw04UZLMOZf4A",
+      "scope": "The paper poses the general length question and separately asks about full-support minima. This target tests the specific value five at q = 4 and follows the two-group formulation in TrureTuring issue 20851.",
+      "source_statement": "Mahmoud's arXiv v1 §6.2 item 2 proposes q + 1 for the minimal failure length and claims minimality only for q = 2. The frozen question tests five at q = 4 for the specified group and the larger group discussed in §2.2."
+    },
+    "dependencies": "The frozen proposition is expressed in Mathlib using the finite field, additive subgroups, additive equivalences, matrices and determinant, finite counting and IsLeast.",
+    "domains": "A word is a function Fin n to F₄ × F₄. Subgroups and additive equivalences give the exact binary-linear domains. The failure sets use every positive natural length.",
+    "nonvacuity": "The zero codes and their identity are eligible for every length. With q = 4, Theorem 3.3 supplies counterexamples at length five whose idle-coordinate invariant applies to both groups.",
+    "preparer": "site-publication-11a97773ee6acd150b097a7b7d98b243277516dc",
+    "reviewer": "site-review-CJlpc02cZgftXhB_BEmkdZNjsYiaU1Tw04UZLMOZf4A",
+    "source_sha256": "45118b17ba8223dfb97ece22c54bbcae125ca5dce9852a36f37c554165751455",
+    "target_digest": "02109842d1b8990cc8f0f24cfa8cfb5174312df795f5c300991c6d5605603498"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ali Assem Mahmoud"
+    ],
+    "locator": "arXiv:2607.26214v1. §6.2, item 2, p. 12, “we expect q + 1 to be minimal in general”; §§2.1–2.2, pp. 5–6, Definitions 2.1 and 2.3. 第 6.2 节第 2 项，第 12 页，“we expect q + 1 to be minimal in general”。第 2.1–2.2 节，第 5–6 页，定义 2.1 与 2.3。",
+    "path": "README.md",
+    "prior_credit": "Ali Assem Mahmoud posed the general minimum-length problem and proposed the value q + 1. Theorem 4.1 establishes the minimum for q = 2. Theorem 3.3 gives counterexamples of length q + 1 for every prime power q and §1.4 relates the construction to Dyshko’s earlier additive-code examples.",
+    "revision": "11a97773ee6acd150b097a7b7d98b243277516dc",
+    "sha256": "45118b17ba8223dfb97ece22c54bbcae125ca5dce9852a36f37c554165751455"
+  },
+  "source_digest": "45118b17ba8223dfb97ece22c54bbcae125ca5dce9852a36f37c554165751455",
+  "sources": {
+    "README.md": {
+      "sha256": "45118b17ba8223dfb97ece22c54bbcae125ca5dce9852a36f37c554165751455"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.FieldTheory.Finite.GaloisField\nimport Mathlib.InformationTheory.Hamming\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.Order.Bounds.Defs\n\nopen scoped BigOperators\n\nabbrev MahmoudQuaternary.F4 := GaloisField 2 2\nabbrev MahmoudQuaternary.Label := MahmoudQuaternary.F4 × MahmoudQuaternary.F4\nabbrev MahmoudQuaternary.Word (n : ℕ) := Fin n → MahmoudQuaternary.Label\n\nopen MahmoudQuaternary\n\n/-- The trace-symplectic form, with the prime-field trace embedded in F₄. -/\nnoncomputable def MahmoudQuaternary.traceSymplectic {n : ℕ} (u v : Word n) : F4 :=\n  let s := ∑ i : Fin n, ((u i).1 * (v i).2 - (v i).1 * (u i).2)\n  s + s ^ 2\n\ndef MahmoudQuaternary.selfOrthogonal {n : ℕ} (C : AddSubgroup (Word n)) : Prop :=\n  ∀ u ∈ C, ∀ v ∈ C, traceSymplectic u v = 0\n\n/-- Hamming weight counts nonzero labels in F₄². -/\nnoncomputable def MahmoudQuaternary.weight {n : ℕ} (u : Word n) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun i : Fin n => u i ≠ 0).card\n\nnoncomputable def MahmoudQuaternary.matrixAct (M : Matrix (Fin 2) (Fin 2) F4) (v : Label) : Label :=\n  (M 0 0 * v.1 + M 0 1 * v.2, M 1 0 * v.1 + M 1 1 * v.2)\n\n/-- Definition 2.3 with the symplectic coordinate maps of Definition 2.1. -/\ndef MahmoudQuaternary.QEP (n : ℕ) : Prop :=\n  ∀ C D : AddSubgroup (Word n), selfOrthogonal C → selfOrthogonal D →\n    ∀ f : C ≃+ D, (∀ u : C, weight (f u : Word n) = weight (u : Word n)) →\n      ∃ π : Equiv.Perm (Fin n), ∃ τ : Fin n → Matrix (Fin 2) (Fin 2) F4,\n        (∀ i, (τ i).det = 1) ∧\n          ∀ (u : C) (i : Fin n), (f u : Word n) i = matrixAct (τ i) (u.val (π.symm i))\n\n/-- The version allowing all additive automorphisms of the label alphabet at each coordinate. -/\ndef MahmoudQuaternary.QEPAdd (n : ℕ) : Prop :=\n  ∀ C D : AddSubgroup (Word n), selfOrthogonal C → selfOrthogonal D →\n    ∀ f : C ≃+ D, (∀ u : C, weight (f u : Word n) = weight (u : Word n)) →\n      ∃ π : Equiv.Perm (Fin n), ∃ τ : Fin n → (Label ≃+ Label),\n        ∀ (u : C) (i : Fin n), (f u : Word n) i = τ i (u.val (π.symm i))\n\n/-- The q = 4 case of the least-length expectation in Mahmoud, §6.2, item 2. -/\ndef wishpool_target_prop : Prop :=\n  IsLeast {n : ℕ | 1 ≤ n ∧ ¬ MahmoudQuaternary.QEP n} 5 ∨\n    IsLeast {n : ℕ | 1 ≤ n ∧ ¬ MahmoudQuaternary.QEPAdd n} 5\n",
+    "state": "preparing",
+    "target_digest": "02109842d1b8990cc8f0f24cfa8cfb5174312df795f5c300991c6d5605603498"
+  },
+  "target_id": "proposition"
+}
