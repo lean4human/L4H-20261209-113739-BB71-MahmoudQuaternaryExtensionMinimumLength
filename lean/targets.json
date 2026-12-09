@@ -24,6 +24,30 @@
           "value": "首次失效的长度刻画了迹辛自正交码的汉明等距映射可能无法扩张时的最小规模。量子元维数为 4 时，加性所用的域是定义辛坐标映射所用域的真子域，因此这一情形检验了论文预期的长度是否仍然适用。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is outside the leastness search. Trivial codes and idle coordinates remain eligible. At length one the only coordinate permutation is the identity.",
+        "correspondence": {
+          "conclusion": "The proposition is the disjunction of the two leastness assertions, each including failure at five and a lower bound of five among the positive failure lengths for that group.",
+          "correspondence": "The algebraic definitions agree under specialization to characteristic two and degree two. The two branches test group-specific minima as displayed in the frozen manuscript.",
+          "definitions": "Section 2.1 supplies the alphabet, trace-symplectic self-orthogonality and Hamming weight. Definitions 2.1 and 2.3 supply the coordinate action and the extension property.",
+          "hypotheses": "Each extension predicate takes any two trace-symplectically self-orthogonal additive codes at the same length and any pointwise weight-preserving additive bijection between them.",
+          "reviewer": "site-review-CJlpc02cZgftXhB_BEmkdZNjsYiaU1Tw04UZLMOZf4A",
+          "scope": "The paper poses the general length question and separately asks about full-support minima. This target tests the specific value five at q = 4 and follows the two-group formulation in TrureTuring issue 20851.",
+          "source_statement": "Mahmoud's arXiv v1 §6.2 item 2 proposes q + 1 for the minimal failure length and claims minimality only for q = 2. The frozen question tests five at q = 4 for the specified group and the larger group discussed in §2.2."
+        },
+        "dependencies": "The frozen proposition is expressed in Mathlib using the finite field, additive subgroups, additive equivalences, matrices and determinant, finite counting and IsLeast.",
+        "domains": "A word is a function Fin n to F₄ × F₄. Subgroups and additive equivalences give the exact binary-linear domains. The failure sets use every positive natural length.",
+        "evidence": {
+          "audit_sha256": "78d6e51f5c8aad90531166fb9f68723a8bbab3481154860b48b4a8f037b18ab0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9e491744a0ca24c3aa65154e98415ea51379a076855685bf508c76833218abeb"
+        },
+        "nonvacuity": "The zero codes and their identity are eligible for every length. With q = 4, Theorem 3.3 supplies counterexamples at length five whose idle-coordinate invariant applies to both groups.",
+        "preparer": "site-publication-11a97773ee6acd150b097a7b7d98b243277516dc",
+        "reviewer": "site-review-CJlpc02cZgftXhB_BEmkdZNjsYiaU1Tw04UZLMOZf4A",
+        "source_sha256": "45118b17ba8223dfb97ece22c54bbcae125ca5dce9852a36f37c554165751455",
+        "target_digest": "02109842d1b8990cc8f0f24cfa8cfb5174312df795f5c300991c6d5605603498"
+      },
       "source": {
         "authors": [
           "Ali Assem Mahmoud"
@@ -34,7 +58,7 @@
         "revision": "11a97773ee6acd150b097a7b7d98b243277516dc",
         "sha256": "45118b17ba8223dfb97ece22c54bbcae125ca5dce9852a36f37c554165751455"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "02109842d1b8990cc8f0f24cfa8cfb5174312df795f5c300991c6d5605603498"
     }
   }

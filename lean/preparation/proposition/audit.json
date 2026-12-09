@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "All subgroup dimensions are allowed, including the zero code. The outer failure sets impose positive length and allow idle coordinates.",
+      "clause": "code-domain",
+      "conclusion": "The representation supplies exactly the ambient label codes admitted by §2.1 for the two quaternary extension predicates.",
+      "definitions": "GaloisField 2 2 has four elements. Label is the product of two copies, Word n is indexed by Fin n, and every additive subgroup is a binary linear subspace in characteristic two.",
+      "dependencies": "The code domain uses Mathlib's finite field and additive subgroup types together with finite function spaces and the product alphabet.",
+      "hypotheses": "The alphabet has characteristic two, so closure under the two prime-field scalars follows from zero membership and the identity action.",
+      "nonvacuity": "The zero subgroup exists at every length. A binary line spanned by a single-coordinate nonzero label also gives a nonzero additive code.",
+      "quantifiers": "At the fixed value q = 4 and each length n, both codes in each extension predicate range over all additive subgroups of the same word alphabet.",
+      "scope_and_credit": "Mahmoud gives the prime-field-linear domain in §2.1. The target specializes this to q = 4, where a coordinate has sixteen possible labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace of a zero sum is zero. An idle coordinate contributes zero to every pairing, and every diagonal pairing vanishes by alternation.",
+      "clause": "trace-self-orthogonality",
+      "conclusion": "The embedded prime-field trace is zero exactly when the original trace is zero, so the Lean predicate expresses trace-symplectic self-orthogonality.",
+      "definitions": "The summand uses the two ordered label components in the same positions as §2.1. The binary relative trace is s + s squared, written in the extension field.",
+      "dependencies": "The conversion uses the two Frobenius conjugates of an element of F₄ over F₂ and the injective prime-subfield inclusion.",
+      "hypotheses": "Both the source code and target code of an eligible isometry must satisfy this zero-pairing condition, as required in Definition 2.3.",
+      "nonvacuity": "The zero code and binary lines are self-orthogonal. The length-one source used in the refutation is contained in the first coordinate axis and has zero pairing.",
+      "quantifiers": "Both u and v range over every member of the same code. The inner sum ranges over all coordinates of the ambient word.",
+      "scope_and_credit": "The pairing is Mahmoud's §2.1 trace-symplectic form. The formula s + s squared specializes the relative trace to F₄ over F₂.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero word has weight zero. A coordinate that is identically zero contributes zero for every word and remains available to the coordinate permutation.",
+      "clause": "hamming-weight",
+      "conclusion": "The definition counts one for each nonzero label, agreeing with the support size in §2.1 and the weight used in Definition 2.3.",
+      "definitions": "The cardinality of Finset.univ filtered by nonzero labels gives Hamming weight. A label is zero precisely when both components vanish.",
+      "dependencies": "The definition depends on finite enumeration of Fin n and a classical decision for whether each label differs from zero.",
+      "hypotheses": "The only weight hypothesis on f is pointwise preservation of this count for every u. The codes may contain coordinates that are zero on all their words.",
+      "nonvacuity": "At positive length a word supported at one coordinate has weight one. The code identity is weight-preserving for every self-orthogonal code.",
+      "quantifiers": "The finite filter runs over all coordinate indices, and the extension predicate tests equality of the resulting counts for every word in the source code.",
+      "scope_and_credit": "Mahmoud defines weight by the number of nontrivial qudits in §2.1. Lemma 2.2 identifies it with the symmetrized weight for the specified group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula includes maps between equal codes and the zero-code identity. There is no code-size, full-support, or distance premise in either extension predicate.",
+      "clause": "extension-quantifiers",
+      "conclusion": "The equation fixes the restriction of the ambient monomial transformation to be f on C. Invertible coordinate maps and a permutation give an ambient bijection.",
+      "definitions": "The type C ≃+ D is an additive bijection of the two subgroups. In characteristic two this is equivalently a binary linear isomorphism.",
+      "dependencies": "Both predicates use the same word, code, weight and orthogonality definitions. Their existential families use different coordinate groups.",
+      "hypotheses": "The weight condition holds for every u in C. The same permutation and coordinate maps must work for every u and every output index.",
+      "nonvacuity": "Identity permutations and identity coordinate maps extend each code identity. The quantifiers also admit maps between distinct codes having the same size.",
+      "quantifiers": "For each pair of codes and each additive equivalence f, the two self-orthogonality premises and weight premise precede the existential extension witnesses.",
+      "scope_and_credit": "Definition 2.3 gives the quantifier order and prescribes extension of the supplied map. The Lean predicates implement that order for both groups.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the permutation is the identity. Every determinant-one matrix fixes the zero label since it acts linearly.",
+      "clause": "symplectic-group",
+      "conclusion": "At output i, the explicit two-row matrix action uses the input label at π inverse of i, precisely as displayed in Definition 2.1.",
+      "definitions": "For the two-dimensional standard symplectic form, a matrix multiplies that form by its determinant, so the determinant-one matrices are exactly Sp(2,4).",
+      "dependencies": "This predicate uses Mathlib matrices and determinant plus the frozen explicit matrix action on ordered label pairs.",
+      "hypotheses": "The first group's coordinate maps are linear over F₄. The f being extended is an arbitrary additive bijection satisfying the two code conditions and the weight premise.",
+      "nonvacuity": "The identity matrix has determinant one and acts trivially, so the coordinate witness types contain identities at each length.",
+      "quantifiers": "One permutation and one field matrix for each output index are chosen per eligible isometry. Each matrix satisfies determinant one.",
+      "scope_and_credit": "Definition 2.1 specifies Sp(2,q) and Lemma 2.2 records its equality with SL(2,q). This is the paper's primary meaning of monomial transformation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every additive automorphism fixes zero. Therefore one idle input coordinate forces the corresponding permuted output coordinate to be idle on the image code.",
+      "clause": "additive-group",
+      "conclusion": "The same inverse permutation and coordinate equality give an extension of f, now by automorphisms from the larger group discussed after Definition 2.1.",
+      "definitions": "Label ≃+ Label is a group automorphism of the additive alphabet, hence a binary linear automorphism of the four-dimensional binary label space.",
+      "dependencies": "The representation uses AddEquiv on the alphabet and the characteristic-two identification of additive maps with binary linear maps.",
+      "hypotheses": "The codes are both trace-symplectically self-orthogonal and the supplied bijection is additive and weight-preserving. No form condition is imposed on the ambient label automorphisms in this variant.",
+      "nonvacuity": "The group contains the identity and all determinant-one matrices acting additively. Any binary subspace isomorphism at one coordinate extends to an ambient automorphism by extending bases.",
+      "quantifiers": "The larger-group predicate retains every code and isometry quantifier. At each output coordinate it permits any additive equivalence of the entire alphabet.",
+      "scope_and_credit": "The remark after Definition 2.1 mentions this larger group. TrureTuring issue 20851 pairs the resulting variant with the paper's specified symplectic version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded explicitly. A failure at length one for the symplectic group or at length three for the additive group contradicts the required lower bound in the corresponding branch.",
+      "clause": "minimum-length-at-four",
+      "conclusion": "The affirmative target says at least one group has least failure length five. Its disproof refutes both group-specific leastness assertions.",
+      "definitions": "IsLeast is membership together with a lower bound against all members. The failure predicate at each length is the negation of the corresponding QEP.",
+      "dependencies": "Mathlib's IsLeast acts on two subsets of natural lengths defined entirely from the frozen extension predicates. The proposition is independent of the imported disproof.",
+      "hypotheses": "The length cutoff is one and the field size is four. Full support, a minimum distance, and restrictions on code dimension are absent from §6.2 item 2's unrestricted expectation.",
+      "nonvacuity": "Theorem 3.3's idle-coordinate mismatch supplies failure at five for both groups when q = 4. Thus leastness tests a genuine lower bound in each nonempty failure set.",
+      "quantifiers": "Each branch ranges over every positive natural failure length for its fixed group and asserts that five belongs to that group-specific set.",
+      "scope_and_credit": "Mahmoud's §6.2 item 2 proposes q + 1 for the specified group. The fixed target is TrureTuring's quaternary formulation including the larger-group variant.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9e491744a0ca24c3aa65154e98415ea51379a076855685bf508c76833218abeb",
+  "repository": "lean4human/L4H-20261209-113739-BB71-MahmoudQuaternaryExtensionMinimumLength",
+  "reviewer_operation": "site-review-CJlpc02cZgftXhB_BEmkdZNjsYiaU1Tw04UZLMOZf4A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the archived arXiv v1 PDF, especially §2.1, Definitions 2.1 and 2.3, Lemma 2.2, Theorems 3.3 and 4.1, and §6.2 item 2, against the frozen README and Lean. The clauses cover the alphabet, prime-field linearity, trace-symplectic orthogonality, Hamming weight, every code and isometry quantifier, both coordinate groups and their actions, and membership and lower-bound obligations in each IsLeast branch. The source's specified symplectic group supplies the first branch. The larger group mentioned in §2.2 supplies the second branch in the formulation fixed by TrureTuring issue 20851. No constraints from the paper's separate full-support, distance or codespace questions are used.",
+  "source_digest": "45118b17ba8223dfb97ece22c54bbcae125ca5dce9852a36f37c554165751455",
+  "target_id": "proposition"
+}
